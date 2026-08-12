@@ -1,0 +1,18 @@
+import streamlit as st
+
+st.title("📝 Feedback Form")
+
+name = st.text_input("Enter your name")
+
+rating = st.slider("Rate your experience", 1, 5, 3)
+
+feedback = st.text_area("Write your feedback")
+
+if st.button("Submit Feedback"):
+    if name and feedback:
+        st.success("Thank you for your feedback! 😊")
+        st.write("Name:", name)
+        st.write("Rating:", rating, "⭐")
+        st.write("Feedback:", feedback)
+    else:
+        st.warning("Please enter your name and feedback.")
